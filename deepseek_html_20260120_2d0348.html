@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G&J - الرئيسية</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #ffc107;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('static/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 50px;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(90deg, var(--gold), #ff9800);
+            border: none;
+            color: var(--dark);
+            font-weight: bold;
+            border-radius: 25px;
+            padding: 10px 25px;
+            transition: all 0.3s;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,193,7,0.3);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .discount-badge {
+            background: #dc3545;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل المحسّن -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-warning" href="mainpage">
+                <i class="fas fa-crown mr-2"></i>G&J
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="mainpage">
+                            <i class="fas fa-home mr-1"></i>الرئيسية
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="women">
+                            <i class="fas fa-female mr-1"></i>نسائي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="mans">
+                            <i class="fas fa-male mr-1"></i>رجالي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="modern">
+                            <i class="fas fa-fire mr-1"></i>الأحدث
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="winter">
+                            <i class="fas fa-snowflake mr-1"></i>شتوي
+                        </a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link text-dark" href="details">
+                            <i class="fas fa-info-circle mr-1"></i>معلومات
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="navbar-nav mr-auto">
+                    <div class="d-flex align-items-center">
+                        <a href="#" class="nav-link text-dark mx-2">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge badge-warning badge-pill">3</span>
+                        </a>
+                        <a href="#" class="nav-link text-dark mx-2">
+                            <i class="fas fa-heart"></i>
+                            <span class="badge badge-warning badge-pill">5</span>
+                        </a>
+                        <div class="dropdown">
+                            <a class="nav-link text-dark dropdown-toggle" href="#" id="userDropdown" data-toggle="dropdown">
+                                <i class="fas fa-user-circle mr-1"></i>حسابي
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-user mr-2"></i>الملف الشخصي
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fas fa-shopping-bag mr-2"></i>طلباتي
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="logout">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>تسجيل الخروج
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل (Hero Section) -->
+    <section class="hero-section mt-5 pt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 font-weight-bold mb-3">أحذية G&J الفاخرة</h1>
+                    <p class="lead mb-4">حيث تلتقي الأناقة بالجودة والراحة في كل خطوة</p>
+                    <a href="modern" class="btn btn-gold btn-lg">
+                        <i class="fas fa-shopping-bag mr-2"></i>تسوق الآن
+                    </a>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="static/تصميم حذاء أنيق وعصر.png" class="img-fluid rounded-circle shadow-lg" 
+                         alt="حذاء أنيق" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ميزات المتجر -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title font-weight-bold">لماذا تختار G&J؟</h2>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h5>جودة عالية</h5>
+                        <p class="text-muted">أحذية مصنوعة من أفضل المواد</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h5>شحن مجاني</h5>
+                        <p class="text-muted">لجميع الطلبات فوق 100 دولار</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-undo"></i>
+                        </div>
+                        <h5>إرجاع سهل</h5>
+                        <p class="text-muted">خلال 30 يوم من الشراء</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h5>دعم فني</h5>
+                        <p class="text-muted">متاح 24/7 لخدمتكم</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المنتجات المميزة -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title font-weight-bold">منتجاتنا المميزة</h2>
+                    <p class="text-muted">اكتشف أحدث تصاميمنا</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- سيتم ملء هذا القسم ديناميكياً من قاعدة البيانات -->
+                <!-- نموذج بطاقة منتج -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card">
+                        <span class="discount-badge">خصم 20%</span>
+                        <img src="static/WhatsApp Image 2025-12-05 at 22.22.05_6e023ca1.jpg" 
+                             class="card-img-top product-img" alt="أحدث الإصدارات">
+                        <div class="card-body">
+                            <h5 class="card-title">أحدث الإصدارات</h5>
+                            <p class="card-text text-muted">تصاميم حصرية لهذا الموسم</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-warning font-weight-bold">$350</span>
+                                    <small class="text-muted ml-2"><del>$420</del></small>
+                                </div>
+                                <a href="modern" class="btn btn-gold btn-sm">
+                                    <i class="fas fa-eye mr-1"></i>عرض
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- بطاقات أخرى بنفس النمط -->
+                <!-- يمكنك نسخ هذا الكود للبطاقات الأخرى -->
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4 class="text-warning mb-4">
+                        <i class="fas fa-crown mr-2"></i>G&J
+                    </h4>
+                    <p>متجر الأحذية الفاخرة الذي يجمع بين الأناقة والراحة والجودة في كل منتج.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-white mr-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white mr-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-whatsapp fa-lg"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-2 col-6 mb-4">
+                    <h5 class="mb-4">روابط سريعة</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="mainpage" class="text-light">الرئيسية</a></li>
+                        <li class="mb-2"><a href="women" class="text-light">الأحذية النسائية</a></li>
+                        <li class="mb-2"><a href="mans" class="text-light">الأحذية الرجالية</a></li>
+                        <li class="mb-2"><a href="details" class="text-light">معلومات عنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3 col-6 mb-4">
+                    <h5 class="mb-4">خدماتنا</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light">الشحن والتوصيل</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">سياسة الإرجاع</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">دليل المقاسات</a></li>
+                        <li class="mb-2"><a href="#" class="text-light">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5 class="mb-4">اشترك في نشرتنا</h5>
+                    <p class="text-light">كن أول من يعرف عن عروضنا وتخفيضاتنا</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="بريدك الإلكتروني">
+                        <div class="input-group-append">
+                            <button class="btn btn-warning" type="button">اشتراك</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="bg-light mt-0">
+            
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">© 2024 G&J Shoes. جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.3/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
